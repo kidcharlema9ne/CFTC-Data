@@ -76,12 +76,12 @@
   },
   "disagg_fut/fut_disagg_txt_2025.zip": {
     "bytes": 2420076,
-    "fetched_utc": "2026-12-12T10:41:47+00:00",
+    "fetched_utc": "2026-12-12T11:21:10+00:00",
     "sha256": "17ac2fef1b53303d01e486bbf5768a4e062308a3c34a2970871f3eab89829cbc"
   },
   "disagg_fut/fut_disagg_txt_2026.zip": {
     "bytes": 2373940,
-    "fetched_utc": "2026-12-12T10:41:47+00:00",
+    "fetched_utc": "2026-12-12T11:21:10+00:00",
     "sha256": "4f29df3a8729d61002c10f3d35edf9d0f673c1b9d19214362c2988a064c54a6d"
   },
   "disagg_fut/fut_disagg_txt_hist_2006_2016.zip": {
@@ -166,12 +166,12 @@
   },
   "disagg_futopt/com_disagg_txt_2025.zip": {
     "bytes": 2498864,
-    "fetched_utc": "2026-12-12T10:41:49+00:00",
+    "fetched_utc": "2026-12-12T11:21:11+00:00",
     "sha256": "727c78bb431fea3994a4c73cebafd17e33e0ae83bea199a66ff65b742e9b25bc"
   },
   "disagg_futopt/com_disagg_txt_2026.zip": {
     "bytes": 2467253,
-    "fetched_utc": "2026-12-12T10:41:49+00:00",
+    "fetched_utc": "2026-12-12T11:21:11+00:00",
     "sha256": "6308c8512cf8309ba0c041eba153dcf505fa9a6ef39f1374c6c6a4055049087b"
   },
   "disagg_futopt/com_disagg_txt_hist_2006_2016.zip": {
@@ -381,12 +381,12 @@
   },
   "legacy_fut/deacot2025.zip": {
     "bytes": 2392119,
-    "fetched_utc": "2026-12-12T10:41:38+00:00",
+    "fetched_utc": "2026-12-12T11:21:07+00:00",
     "sha256": "e5ae323dadda5ebbf69b6989af0d912fb1a4aebd954372f999eccb3a692352f9"
   },
   "legacy_fut/deacot2026.zip": {
     "bytes": 2440673,
-    "fetched_utc": "2026-12-12T10:41:38+00:00",
+    "fetched_utc": "2026-12-12T11:21:07+00:00",
     "sha256": "de0d8a425a55cc00ddaf6d8aff19b43eee281007b8b23762f276a9d95b296113"
   },
   "legacy_futopt/deahistfo2004.zip": {
@@ -496,12 +496,12 @@
   },
   "legacy_futopt/deahistfo2025.zip": {
     "bytes": 2454106,
-    "fetched_utc": "2026-12-12T10:41:45+00:00",
+    "fetched_utc": "2026-12-12T11:21:08+00:00",
     "sha256": "c9ec5dd8f6f302754486b3d0691115ab42c9f56398d4028cec20b48e94f72c04"
   },
   "legacy_futopt/deahistfo2026.zip": {
     "bytes": 2515950,
-    "fetched_utc": "2026-12-12T10:41:45+00:00",
+    "fetched_utc": "2026-12-12T11:21:08+00:00",
     "sha256": "f02ae584a3862a163914835909dfb750a2f3980e2b33d661a4fd91e2a3839bd9"
   },
   "legacy_futopt/deahistfo_1995_2016.zip": {
@@ -611,12 +611,12 @@
   },
   "supplemental_cit/dea_cit_txt_2025.zip": {
     "bytes": 92893,
-    "fetched_utc": "2026-12-12T10:41:45+00:00",
+    "fetched_utc": "2026-12-12T11:21:09+00:00",
     "sha256": "147589137c4c9a03da5bd5e467f44d41352c8f4375fdce3cf22872ee845bea1f"
   },
   "supplemental_cit/dea_cit_txt_2026.zip": {
     "bytes": 88440,
-    "fetched_utc": "2026-12-12T10:41:45+00:00",
+    "fetched_utc": "2026-12-12T11:21:09+00:00",
     "sha256": "a4cbcd4a34922ef4db797a7527a83816086f188bc48937475f238959c277c6d4"
   },
   "tff_fut/fin_fut_txt_2006_2016.zip": {
@@ -701,12 +701,12 @@
   },
   "tff_fut/fut_fin_txt_2025.zip": {
     "bytes": 627068,
-    "fetched_utc": "2026-12-12T10:41:51+00:00",
+    "fetched_utc": "2026-12-12T11:21:12+00:00",
     "sha256": "2ea0cda6395f7dd6501c27422be3763e1f2f5b41b768cfd36b871f092a07d438"
   },
   "tff_fut/fut_fin_txt_2026.zip": {
     "bytes": 709179,
-    "fetched_utc": "2026-12-12T10:41:51+00:00",
+    "fetched_utc": "2026-12-12T11:21:12+00:00",
     "sha256": "34f177b0d65248eec3c1676092181632167318e955b6ff7204c353befe5c052b"
   },
   "tff_futopt/com_fin_txt_2010.zip": {
@@ -786,12 +786,12 @@
   },
   "tff_futopt/com_fin_txt_2025.zip": {
     "bytes": 632629,
-    "fetched_utc": "2026-12-12T10:41:54+00:00",
+    "fetched_utc": "2026-12-12T11:21:13+00:00",
     "sha256": "caf7af4b41588fc83b6b599874fc95247f6df6d9146ceae0a3709f2e5dcb403f"
   },
   "tff_futopt/com_fin_txt_2026.zip": {
     "bytes": 715064,
-    "fetched_utc": "2026-12-12T10:41:54+00:00",
+    "fetched_utc": "2026-12-12T11:21:13+00:00",
     "sha256": "0607566dcebf73ced5fdf25c21438764deec8cab6540c5bb4cd30f709187e6c7"
   },
   "tff_futopt/fin_com_txt_2006_2016.zip": {
