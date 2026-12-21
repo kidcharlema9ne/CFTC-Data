@@ -8,8 +8,8 @@ FINAL RULES (do not change unless Michael says so):
 - Legacy futures-only COT from data/raw/legacy_fut; weekly era from 1992-10-01; 156+ clean weeks.
 - Only IBKR-tradable futures (IBKR map below), open interest >= 45,000 as a liquidity proxy,
   minus thin products (THIN). No "Mine" column.
-- Index = (net - min)/(max - min)*100 over 52 or 104 weeks. Briese CoT Movement Index = Comm 52 now
-  minus 6 weeks ago; "+" requires a green row with change >= 40 or a red row with change <= -40.
+- Index = (net - min)/(max - min)*100 over 52 or 104 CALENDAR weeks (not a count of reports: the CFTC now releases twice a week). Briese CoT Movement Index = Comm 52 now
+  minus 6 calendar weeks (42 days) ago; the 1-week jump compares with the report 7 days earlier; "+" requires a green row with change >= 40 or a red row with change <= -40.
 - COLOUR: Market and IBKR cells are dark green if either Comm 52 or Comm 104 is >= 95
   and either Large 52 or Large 104 is <= 5 and Small 52 is <= 5. They are dark red if
   either commercial index is <= 5, either large spec index is >= 95, and Small 52 is >= 95.
@@ -177,11 +177,40 @@ def load(repo: Path) -> pd.DataFrame:
     return df
 
 
-def cot_index(s: pd.Series, n: int) -> pd.Series:
-    lo = s.rolling(n, min_periods=n).min()
-    hi = s.rolling(n, min_periods=n).max()
-    rng = (hi - lo).replace(0, np.nan)
-    return (s - lo) / rng * 100
+def cot_index(dates, s, weeks: int, hole_days: int = 28, jitter_days: int = 3) -> pd.Series:
+    """COT index over a window of CALENDAR weeks, not a count of reports (same rule as the COT System: with two reports a week the window must stay `weeks` weeks).
+    On one report a week it holds exactly `weeks` reports and gives the same numbers as the old row-count window. No reading when the history is shorter than
+    weeks-1 weeks or the window has a hole of more than hole_days days."""
+    ser = pd.Series(np.asarray(s, dtype=float), index=pd.DatetimeIndex(dates))
+    span = weeks * 7 - jitter_days
+    win = ser.rolling(f"{span}D", closed="right")
+    lo, hi = win.min(), win.max()
+    idx = (ser - lo) / (hi - lo).replace(0, np.nan) * 100
+    day = pd.Series(ser.index.values.astype("datetime64[D]").astype("int64"), index=ser.index, dtype=float)
+    biggest_gap = day.diff().rolling(f"{span}D", closed="right").max()
+    oldest = day.rolling(f"{span}D", closed="right").min()
+    start_gap = oldest - (day - span)
+    covered = (biggest_gap.fillna(0) <= hole_days) & (start_gap <= hole_days) & (day - day.iloc[0] >= (weeks - 1) * 7 - jitter_days)
+    return pd.Series(idx.where(covered).values, index=ser.index)
+
+
+def days_back(dates, values, days: int, tol: int = 1) -> np.ndarray:
+    """For every report, the value of the report `days` days earlier (the nearest report within +-tol days; NaN if there is none). Calendar offset, not a row count."""
+    d = np.asarray(pd.DatetimeIndex(dates).values, dtype="datetime64[D]")
+    v = np.asarray(values, dtype=float)
+    out = np.full(len(d), np.nan)
+    for i in range(len(d)):
+        target = d[i] - np.timedelta64(days, "D")
+        k = int(np.searchsorted(d, target))
+        best = None
+        for c in (k - 1, k):
+            if 0 <= c < i:
+                gap = abs(int((d[c] - target).astype(int)))
+                if gap <= tol and (best is None or gap < best[0]):
+                    best = (gap, c)
+        if best:
+            out[i] = v[best[1]]
+    return out
 
 
 def build(df: pd.DataFrame) -> pd.DataFrame:
@@ -190,8 +219,9 @@ def build(df: pd.DataFrame) -> pd.DataFrame:
         g = g.sort_values("date").reset_index(drop=True)
         if g["name"].iloc[-1] not in IBKR or len(g) < MIN_HIST_WEEKS:
             continue
-        tail = g.tail(MIN_HIST_WEEKS)
-        if (tail["date"].iloc[-1] - tail["date"].iloc[0]).days > MIN_HIST_WEEKS * 7 + 28:
+        last_day = g["date"].iloc[-1]
+        recent = g[g["date"] > last_day - pd.Timedelta(days=MIN_HIST_WEEKS * 7 + 28)]   # 156 weeks of history, no big gaps (counted by date)
+        if len(recent) < MIN_HIST_WEEKS or (last_day - g["date"].iloc[0]).days < (MIN_HIST_WEEKS - 1) * 7:
             continue
         nm = g["name"].iloc[-1]
         row = {"name": nm, "ibkr": IBKR[nm][0], "exch": IBKR[nm][1],
@@ -199,15 +229,15 @@ def build(df: pd.DataFrame) -> pd.DataFrame:
                "oi": g["oi"].iloc[-1]}
         for grp in ("comm", "large", "small"):
             for n in (52, 104):
-                row[f"{grp}_{n}"] = cot_index(g[grp], n).iloc[-1]
-        ci = cot_index(g["comm"], 52)
-        mv = ci.diff(MOVE_WEEKS)
+                row[f"{grp}_{n}"] = cot_index(g["date"], g[grp], n).iloc[-1]
+        ci = pd.Series(cot_index(g["date"], g["comm"], 52).values)          # Briese movement index: the 52-week commercial index ...
+        mv = ci - days_back(g["date"], ci, MOVE_WEEKS * 7)                 # ... minus its value 6 calendar weeks (42 days) earlier
         row["comm_52_move6"] = mv.iloc[-1]
-        row["comm_52_ago6"] = ci.iloc[-1 - MOVE_WEEKS]
-        row["move6_ago6"] = mv.iloc[-1 - MOVE_WEEKS]
+        row["comm_52_ago6"] = days_back(g["date"], ci, MOVE_WEEKS * 7)[-1]
+        row["move6_ago6"] = days_back(g["date"], mv, MOVE_WEEKS * 7)[-1]
         hit = np.where(mv.abs().values >= MOVE_THRESHOLD)[0]
-        row["wks_since_signal"] = (len(mv) - 1 - hit[-1]) if len(hit) else np.nan
-        jump = g["comm"].diff() / g["oi"] * 100
+        row["wks_since_signal"] = (g["date"].iloc[-1] - g["date"].iloc[hit[-1]]).days / 7 if len(hit) else np.nan
+        jump = (g["comm"] - days_back(g["date"], g["comm"], 7)) / g["oi"] * 100   # change vs the report 7 days earlier
         row["comm_jump_pct_oi"] = jump.iloc[-1]
         sd = jump.iloc[:-1].std()
         row["jump_z"] = jump.iloc[-1] / sd if sd and sd > 0 else np.nan

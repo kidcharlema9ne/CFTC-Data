@@ -2,16 +2,8 @@ name: Download CFTC COT data
 
 on:
   workflow_dispatch:
-  schedule:
-    # CFTC publishes Wednesdays and Fridays at 3:30pm ET (twice weekly starting
-    # December 2026; Friday-only before that, so the Wednesday run is a harmless
-    # no-op until then). GitHub cron is UTC-only, so each day has two entries:
-    # 20:30 UTC = 4:30pm EDT and 21:30 UTC = 4:30pm EST. The other entry fires
-    # an hour off (a harmless retry). The script only commits if data changed.
-    - cron: "30 20 * * 3,5"
-    - cron: "30 21 * * 3,5"
-    # Holiday catch-up: a holiday pushes a release to the next business day.
-    - cron: "30 21 * * 1,4"
+  # No GitHub schedule: GitHub's own timers run hours late or not at all. cron-job.org starts this workflow (POST .../actions/workflows/download-cot.yml/dispatches)
+  # every 10 minutes after the 3:30 pm ET Wednesday and Friday releases (and on holiday catch-up days). The script only commits if data changed, so extra starts are harmless.
 
 permissions:
   contents: write
