@@ -81,7 +81,7 @@
   },
   "disagg_fut/fut_disagg_txt_2026.zip": {
     "bytes": 2552647,
-    "fetched_utc": "2027-01-02T00:35:25+00:00",
+    "fetched_utc": "2027-01-02T00:45:22+00:00",
     "sha256": "692b228847d24978eae892554edfd098a71cd526a8736f554f4d29d4f7570151"
   },
   "disagg_fut/fut_disagg_txt_hist_2006_2016.zip": {
@@ -171,7 +171,7 @@
   },
   "disagg_futopt/com_disagg_txt_2026.zip": {
     "bytes": 2652981,
-    "fetched_utc": "2027-01-02T00:35:27+00:00",
+    "fetched_utc": "2027-01-02T00:45:23+00:00",
     "sha256": "80100b490c665a596d93dcaf971577aacd86cacc58903f3ee7794e644c1d83d2"
   },
   "disagg_futopt/com_disagg_txt_hist_2006_2016.zip": {
@@ -386,7 +386,7 @@
   },
   "legacy_fut/deacot2026.zip": {
     "bytes": 2631305,
-    "fetched_utc": "2027-01-02T00:35:21+00:00",
+    "fetched_utc": "2027-01-02T00:45:19+00:00",
     "sha256": "d40621cfaa38a8567dccca408433dce34dc2077f4d576fce625997e69bb7b60f"
   },
   "legacy_futopt/deahistfo2004.zip": {
@@ -501,7 +501,7 @@
   },
   "legacy_futopt/deahistfo2026.zip": {
     "bytes": 2712225,
-    "fetched_utc": "2027-01-02T00:35:24+00:00",
+    "fetched_utc": "2027-01-02T00:45:21+00:00",
     "sha256": "eb3737c43dba03165da835db3d9077c5065e014b95099ff38956d7a37604186b"
   },
   "legacy_futopt/deahistfo_1995_2016.zip": {
@@ -616,7 +616,7 @@
   },
   "supplemental_cit/dea_cit_txt_2026.zip": {
     "bytes": 95400,
-    "fetched_utc": "2027-01-02T00:35:24+00:00",
+    "fetched_utc": "2027-01-02T00:45:21+00:00",
     "sha256": "26bb4ef184806a2f2eef58ee98b5ea7a6ecc835fe237cb5c036d0cc6a05262ce"
   },
   "tff_fut/fin_fut_txt_2006_2016.zip": {
@@ -706,7 +706,7 @@
   },
   "tff_fut/fut_fin_txt_2026.zip": {
     "bytes": 766902,
-    "fetched_utc": "2027-01-02T00:35:27+00:00",
+    "fetched_utc": "2027-01-02T00:45:24+00:00",
     "sha256": "9801be843688e339c92191a2d0f3e61e0419f21b4955da7410d19a4b2b14d519"
   },
   "tff_futopt/com_fin_txt_2010.zip": {
@@ -791,7 +791,7 @@
   },
   "tff_futopt/com_fin_txt_2026.zip": {
     "bytes": 773309,
-    "fetched_utc": "2027-01-02T00:35:29+00:00",
+    "fetched_utc": "2027-01-02T00:45:25+00:00",
     "sha256": "7732af43725e23d46fdadfbfb4d448a4762fc1943d71c999056a0f6836e8f3ea"
   },
   "tff_futopt/fin_com_txt_2006_2016.zip": {
